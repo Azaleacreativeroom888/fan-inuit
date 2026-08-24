@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog | SILA イヌイット文化研究ノート</title>
+<meta name="description" content="イヌイットの言葉・芸術・自然観についての学習日誌。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Literata:ital,opsz,wght@0,18..144,400;0,18..144,500;0,18..144,600;1,18..144,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --ice:#f2f6f8;
+    --slate:#778899;
+    --slate-deep:#4c5c6b;
+    --charcoal:#232d34;
+    --red:#a13a34;
+    --red-deep:#7c2b27;
+    --font-display:'Unbounded', sans-serif;
+    --font-body:'Literata', serif;
+    --band-h:14px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--charcoal);
+    background:var(--white);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  .trim-band{
+    height:var(--band-h);
+    width:100%;
+    background:
+      linear-gradient(135deg, transparent 46%, var(--red) 46%, var(--red) 54%, transparent 54%),
+      linear-gradient(45deg, transparent 46%, var(--slate-deep) 46%, var(--slate-deep) 54%, transparent 54%);
+    background-size: 28px 28px, 28px 28px;
+    background-position: 0 0, 14px 0;
+  }
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #e2e8ec;
+  }
+  .nav-wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1.15rem;
+    letter-spacing:0.03em;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .logo span{
+    font-family:var(--font-body);
+    font-weight:400;
+    font-size:0.72rem;
+    color:var(--slate);
+    letter-spacing:0.08em;
+  }
+  nav ul{list-style:none;display:flex;gap:34px;}
+  nav a{
+    font-family:var(--font-display);
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    color:var(--slate-deep);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .25s ease;
+  }
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:0;
+    height:2px;
+    background:var(--red);
+    transition:width .25s ease;
+  }
+  nav a:hover{color:var(--red-deep);}
+  nav a:hover::after{width:100%;}
+  nav a.current{color:var(--red);}
+  nav a.current::after{width:100%;}
+
+  /* ---------- page header ---------- */
+  .page-hero{
+    background:var(--ice);
+    padding:70px 32px 56px;
+  }
+  .page-hero-inner{
+    max-width:760px;
+    margin:0 auto;
+  }
+  .page-hero .section-tag{
+    font-family:var(--font-display);
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    color:var(--red);
+    margin-bottom:14px;
+  }
+  .page-hero h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(1.9rem, 4vw, 2.6rem);
+    color:var(--charcoal);
+  }
+  .page-hero p{
+    margin-top:16px;
+    color:var(--slate-deep);
+    max-width:52ch;
+    font-size:0.96rem;
+  }
+
+  /* ---------- diary list ---------- */
+  .diary{
+    padding:70px 32px 100px;
+  }
+  .diary-inner{
+    max-width:760px;
+    margin:0 auto;
+  }
+
+  .entry{
+    display:grid;
+    grid-template-columns:130px 1fr;
+    gap:28px;
+    padding:30px 0;
+    border-bottom:1px solid #e2e8ec;
+  }
+  .entry:first-child{padding-top:0;}
+
+  .entry-date{
+    font-family:var(--font-display);
+    font-size:0.78rem;
+    letter-spacing:0.04em;
+    color:var(--slate);
+    padding-top:2px;
+    position:relative;
+  }
+  .entry-date::before{
+    content:"";
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:var(--red);
+    margin-right:8px;
+    border-radius:50%;
+    vertical-align:middle;
+  }
+
+  .entry-text{
+    color:var(--charcoal);
+    font-size:0.98rem;
+  }
+
+  .diary-note{
+    margin-top:48px;
+    padding-top:28px;
+    border-top:1px dashed #cdd7dc;
+    font-size:0.84rem;
+    color:var(--slate);
+    text-align:center;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:52px 32px 40px;
+    background:var(--white);
+    border-top:1px solid #e2e8ec;
+  }
+  .footer-inner{
+    max-width:1180px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .footer-inner .fmark{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1rem;
+  }
+  .footer-links{display:flex;gap:26px;flex-wrap:wrap;}
+  .footer-links a{
+    font-family:var(--font-display);
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    color:var(--slate-deep);
+  }
+  .footer-links a:hover{color:var(--red);}
+  .footer-note{
+    max-width:1180px;
+    margin:34px auto 0;
+    font-size:0.74rem;
+    color:var(--slate);
+    line-height:1.9;
+    border-top:1px solid #eef2f4;
+    padding-top:22px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:640px){
+    .nav-wrap{padding:16px 20px;flex-direction:column;gap:12px;}
+    nav ul{gap:18px;}
+    .page-hero{padding:50px 20px 42px;}
+    .diary{padding:50px 20px 70px;}
+    .entry{grid-template-columns:1fr;gap:8px;}
+    .entry-date{padding-top:0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="trim-band" aria-hidden="true"></div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">SILA <span>イヌイット文化研究ノート</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html" class="current">Blog</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="section-tag">DIARY</p>
+    <h1>研究日誌</h1>
+    <p>調べたこと、気づいたこと、感じたことを、そのつど短く書き留めていきます。日付順・新しいものが上です。</p>
+  </div>
+</section>
+
+<section class="diary">
+  <div class="diary-inner">
+
+    <div class="entry">
+      <div class="entry-date">2026.08.20</div>
+      <div class="entry-text">音節文字を手で書き写す練習をしてみた。曲線と点の位置だけで音が変わる仕組みが面白くて、思ったより時間を忘れて没頭してしまった。</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date">2026.08.14</div>
+      <div class="entry-text">ソープストーン彫刻の写真集を眺める。動物の輪郭がどれも驚くほど少ない線で成立していて、削ぎ落とす美しさについて考えさせられる。</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date">2026.08.06</div>
+      <div class="entry-text">喉歌の音源をいくつか聴き比べる。リズムというより呼吸そのものが音楽になっている感じで、うまく言葉にできないけれど何度も聴き返してしまう。</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date">2026.07.29</div>
+      <div class="entry-text">「Sila」という言葉について調べる。単なる天候ではなく、生命や意識と地続きの概念だと知って、言葉の重さに圧倒された。</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-date">2026.07.22</div>
+      <div class="entry-text">イヌクシュクの種類がひとつではないことを知る。道しるべだけでなく、狩りの合図や記念のためのものもあるらしい。形の意味を早合点しないよう気をつけたい。</div>
+    </div>
+
+    <div class="diary-note">これまでの記録の続きは今後もこちらに追記していきます。</div>
+  </div>
+</section>
+
+<div class="trim-band" aria-hidden="true"></div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="fmark">SILA</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="https://azaleacreativeroom888.github.io/" target="_blank" rel="noopener">Azalea Creative Room</a>
+    </div>
+  </div>
+  <p class="footer-note">
+    当サイトはイヌイット文化への個人的な関心にもとづく学習・鑑賞目的のファンサイトであり、公式の学術情報や当事者コミュニティによる発信を代替するものではありません。掲載内容は随時見直しを行っています。<br>
+    本サイトのテキスト・画像等のコンテンツは、生成AIの学習データとしての使用を許可していません。(No AI training)
+  </p>
+</footer>
+
+</body>
+</html>
