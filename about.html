@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | SILA イヌイット文化研究ノート</title>
+<meta name="description" content="SILAについて、リンク、お問い合わせフォーム。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Literata:ital,opsz,wght@0,18..144,400;0,18..144,500;0,18..144,600;1,18..144,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --ice:#f2f6f8;
+    --slate:#778899;
+    --slate-deep:#4c5c6b;
+    --charcoal:#232d34;
+    --red:#a13a34;
+    --red-deep:#7c2b27;
+    --font-display:'Unbounded', sans-serif;
+    --font-body:'Literata', serif;
+    --band-h:14px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--charcoal);
+    background:var(--white);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  .trim-band{
+    height:var(--band-h);
+    width:100%;
+    background:
+      linear-gradient(135deg, transparent 46%, var(--red) 46%, var(--red) 54%, transparent 54%),
+      linear-gradient(45deg, transparent 46%, var(--slate-deep) 46%, var(--slate-deep) 54%, transparent 54%);
+    background-size: 28px 28px, 28px 28px;
+    background-position: 0 0, 14px 0;
+  }
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #e2e8ec;
+  }
+  .nav-wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1.15rem;
+    letter-spacing:0.03em;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .logo span{
+    font-family:var(--font-body);
+    font-weight:400;
+    font-size:0.72rem;
+    color:var(--slate);
+    letter-spacing:0.08em;
+  }
+  nav ul{list-style:none;display:flex;gap:34px;}
+  nav a{
+    font-family:var(--font-display);
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    color:var(--slate-deep);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .25s ease;
+  }
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:0;
+    height:2px;
+    background:var(--red);
+    transition:width .25s ease;
+  }
+  nav a:hover{color:var(--red-deep);}
+  nav a:hover::after{width:100%;}
+  nav a.current{color:var(--red);}
+  nav a.current::after{width:100%;}
+
+  /* ---------- page hero ---------- */
+  .page-hero{
+    background:var(--ice);
+    padding:70px 32px 56px;
+  }
+  .page-hero-inner{
+    max-width:900px;
+    margin:0 auto;
+  }
+  .page-hero .section-tag{
+    font-family:var(--font-display);
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    color:var(--red);
+    margin-bottom:14px;
+  }
+  .page-hero h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(1.9rem, 4vw, 2.6rem);
+    color:var(--charcoal);
+  }
+  .page-hero p{
+    margin-top:16px;
+    color:var(--slate-deep);
+    max-width:56ch;
+    font-size:0.96rem;
+  }
+
+  /* ---------- main ---------- */
+  .main-wrap{
+    max-width:900px;
+    margin:0 auto;
+    padding:64px 32px 100px;
+  }
+
+  .block{margin-bottom:64px;}
+
+  .block-label{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-family:var(--font-display);
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    color:var(--red);
+    margin-bottom:22px;
+  }
+  .block-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#e2e8ec;
+  }
+
+  .about-text p{
+    margin-bottom:16px;
+    color:var(--charcoal);
+    font-size:0.98rem;
+  }
+
+  /* ---------- link cards ---------- */
+  .link-group-title{
+    font-family:var(--font-display);
+    font-size:0.74rem;
+    letter-spacing:0.08em;
+    color:var(--slate-deep);
+    margin:30px 0 14px;
+  }
+  .link-group-title:first-of-type{margin-top:0;}
+
+  .link-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));
+    gap:14px;
+  }
+
+  .link-card{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    border:1px solid #e2e8ec;
+    background:var(--white);
+    padding:16px 18px;
+    position:relative;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .link-card::before{
+    content:"";
+    position:absolute;
+    left:0;top:0;bottom:0;
+    width:3px;
+    background:var(--slate);
+    transition:background .25s ease;
+  }
+  .link-card:hover{
+    transform:translateY(-3px);
+    border-color:var(--red);
+    box-shadow:0 10px 20px rgba(35,45,52,0.08);
+  }
+  .link-card:hover::before{background:var(--red);}
+
+  .link-icon{
+    width:42px;height:42px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--ice);
+    font-size:1.3rem;
+  }
+  .link-text{flex:1;min-width:0;}
+  .link-name{
+    display:block;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:0.82rem;
+    color:var(--charcoal);
+    margin-bottom:2px;
+  }
+  .link-desc{
+    display:block;
+    font-size:0.78rem;
+    color:var(--slate-deep);
+    line-height:1.6;
+  }
+  .link-arrow{
+    color:var(--slate);
+    font-size:1.2rem;
+    transition:color .25s ease, transform .25s ease;
+  }
+  .link-card:hover .link-arrow{color:var(--red);transform:translateX(3px);}
+
+  /* ---------- form ---------- */
+  .form-card{
+    border:1px solid #e2e8ec;
+    background:var(--ice);
+    padding:32px;
+  }
+  .form-intro{
+    font-size:0.9rem;
+    color:var(--slate-deep);
+    margin-bottom:24px;
+  }
+  .form-group{margin-bottom:18px;}
+  .form-label{
+    display:block;
+    font-family:var(--font-display);
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    color:var(--slate-deep);
+    margin-bottom:7px;
+  }
+  .required{color:var(--red);font-style:normal;}
+  .form-input, .form-textarea{
+    width:100%;
+    border:1px solid #cdd7dc;
+    background:var(--white);
+    padding:13px 14px;
+    font-family:var(--font-body);
+    font-size:0.92rem;
+    color:var(--charcoal);
+    transition:border-color .2s ease;
+  }
+  .form-input:focus, .form-textarea:focus{outline:none;border-color:var(--red);}
+  .form-textarea{min-height:140px;resize:vertical;}
+  .field-error{
+    display:block;
+    font-size:0.76rem;
+    color:var(--red);
+    margin-top:5px;
+  }
+  .form-submit{
+    font-family:var(--font-display);
+    font-size:0.78rem;
+    letter-spacing:0.05em;
+    padding:14px 30px;
+    background:var(--red);
+    color:var(--white);
+    border:none;
+    cursor:pointer;
+    margin-top:6px;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .form-submit:hover{background:var(--red-deep);transform:translateY(-2px);}
+  .form-submit:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+  .form-success{
+    background:var(--white);
+    border:1px solid var(--slate);
+    border-left:4px solid var(--red);
+    padding:16px 20px;
+    font-size:0.92rem;
+    color:var(--charcoal);
+    margin-bottom:20px;
+  }
+  .form-error-global{
+    background:#fbeeed;
+    border:1px solid var(--red);
+    padding:12px 16px;
+    font-size:0.86rem;
+    color:var(--red-deep);
+    margin-bottom:16px;
+  }
+
+  .back-link{
+    display:inline-block;
+    margin-top:44px;
+    font-family:var(--font-display);
+    font-size:0.74rem;
+    letter-spacing:0.05em;
+    color:var(--slate-deep);
+    border:1px solid #cdd7dc;
+    padding:11px 20px;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .back-link:hover{border-color:var(--red);color:var(--red);}
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:52px 32px 40px;
+    background:var(--white);
+    border-top:1px solid #e2e8ec;
+  }
+  .footer-inner{
+    max-width:1180px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .footer-inner .fmark{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1rem;
+  }
+  .footer-links{display:flex;gap:26px;flex-wrap:wrap;}
+  .footer-links a{
+    font-family:var(--font-display);
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    color:var(--slate-deep);
+  }
+  .footer-links a:hover{color:var(--red);}
+  .footer-note{
+    max-width:1180px;
+    margin:34px auto 0;
+    font-size:0.74rem;
+    color:var(--slate);
+    line-height:1.9;
+    border-top:1px solid #eef2f4;
+    padding-top:22px;
+  }
+
+  @media (max-width:640px){
+    .nav-wrap{padding:16px 20px;flex-direction:column;gap:12px;}
+    nav ul{gap:18px;}
+    .page-hero{padding:50px 20px 42px;}
+    .main-wrap{padding:48px 20px 70px;}
+    .link-grid{grid-template-columns:1fr;}
+    .form-card{padding:24px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="trim-band" aria-hidden="true"></div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">SILA <span>イヌイット文化研究ノート</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html" class="current">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="section-tag">ABOUT</p>
+    <h1>このサイトについて</h1>
+    <p>SILAの紹介と、関連リンク、お問い合わせフォームをまとめています。</p>
+  </div>
+</section>
+
+<main class="main-wrap">
+
+  <div class="block about-text">
+    <p class="block-label">ABOUT SILA</p>
+    <p>SILAは、イヌイットの言葉・芸術・自然観に惹かれた一人の学習者が、調べたことや感じたことを記録していく個人サイトです。専門的な学術資料ではなく、学びの途中経過を残すためのノートとして続けています。</p>
+    <p>内容に誤りがある場合は随時修正します。より正確な情報については、当事者コミュニティや博物館・研究機関などの一次資料もあわせてご参照ください。</p>
+  </div>
+
+  <div class="block">
+    <p class="block-label">LINKS</p>
+
+    <p class="link-group-title">漫画・イラスト掲載サイト</p>
+    <div class="link-grid">
+      <a class="link-card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+        <div class="link-icon">📚</div>
+        <div class="link-text">
+          <span class="link-name">ジャンプルーキー</span>
+          <span class="link-desc">オリジナル漫画を掲載中</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+        <div class="link-icon">🎨</div>
+        <div class="link-text">
+          <span class="link-name">Pixiv</span>
+          <span class="link-desc">二次創作はこちらに掲載</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+
+    <p class="link-group-title">SNS・その他</p>
+    <div class="link-grid">
+      <a class="link-card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+        <div class="link-icon">🦋</div>
+        <div class="link-text">
+          <span class="link-name">Bluesky</span>
+          <span class="link-desc">近況・作品のお知らせ</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+        <div class="link-icon">🎬</div>
+        <div class="link-text">
+          <span class="link-name">YouTube（リリポピ）</span>
+          <span class="link-desc">動画チャンネル</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+        <div class="link-icon">🌸</div>
+        <div class="link-text">
+          <span class="link-name">リリポピのホームページ</span>
+          <span class="link-desc">別サイト</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+
+    <p class="link-group-title">Azalea72のホームページ</p>
+    <div class="link-grid">
+      <a class="link-card" href="https://azaleacreativeroom888.github.io/" target="_blank" rel="noopener">
+        <div class="link-icon">✦</div>
+        <div class="link-text">
+          <span class="link-name">Azalea Creative Room</span>
+          <span class="link-desc">創作部屋のトップページ</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+        <div class="link-icon">📖</div>
+        <div class="link-text">
+          <span class="link-name">書評サイト</span>
+          <span class="link-desc">本・アニメ・映画・ゲーム・小説の備忘録</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+        <div class="link-icon">🍔</div>
+        <div class="link-text">
+          <span class="link-name">英語サイト（English Site）</span>
+          <span class="link-desc">英語話者と英語学習者に向けたサイト</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+        <div class="link-icon">☁️</div>
+        <div class="link-text">
+          <span class="link-name">水彩画サイト</span>
+          <span class="link-desc">水彩画掲載</span>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="block">
+    <p class="block-label">CONTACT</p>
+
+    <div class="form-card">
+      <p class="form-intro">ご質問・ご感想、内容の誤りのご指摘などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
+
+      <div data-fs-success class="form-success" style="display:none;">
+        <p>メッセージを送信しました。ありがとうございます！</p>
+      </div>
+
+      <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+      <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+
+        <div class="form-group">
+          <label class="form-label" for="name">お名前</label>
+          <input class="form-input" type="text" id="name" name="name" placeholder="お名前（ニックネーム可）">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">メールアドレス <span class="required">*</span></label>
+          <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+          <span data-fs-error="email" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">メッセージ <span class="required">*</span></label>
+          <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" rows="6" required></textarea>
+          <span data-fs-error="message" class="field-error"></span>
+        </div>
+
+        <button class="form-submit" type="submit" data-fs-submit-btn>送信する</button>
+
+      </form>
+    </div>
+
+    <a class="back-link" href="index.html">← トップページに戻る</a>
+  </div>
+
+</main>
+
+<div class="trim-band" aria-hidden="true"></div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="fmark">SILA</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="https://azaleacreativeroom888.github.io/" target="_blank" rel="noopener">Azalea Creative Room</a>
+    </div>
+  </div>
+  <p class="footer-note">
+    当サイトはイヌイット文化への個人的な関心にもとづく学習・鑑賞目的のファンサイトであり、公式の学術情報や当事者コミュニティによる発信を代替するものではありません。掲載内容は随時見直しを行っています。<br>
+    当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース、無断転載、二次利用を禁止します。(No AI training)<br>
+    Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.
+  </p>
+</footer>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
