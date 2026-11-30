@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | SILA イヌイット文化研究ノート</title>
+<meta name="description" content="イヌイット文化に着想を得た模様やモチーフのスケッチ集。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Literata:ital,opsz,wght@0,18..144,400;0,18..144,500;0,18..144,600;1,18..144,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --ice:#f2f6f8;
+    --slate:#778899;
+    --slate-deep:#4c5c6b;
+    --charcoal:#232d34;
+    --red:#a13a34;
+    --red-deep:#7c2b27;
+    --font-display:'Unbounded', sans-serif;
+    --font-body:'Literata', serif;
+    --band-h:14px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--charcoal);
+    background:var(--white);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  svg{display:block;max-width:100%;}
+
+  .trim-band{
+    height:var(--band-h);
+    width:100%;
+    background:
+      linear-gradient(135deg, transparent 46%, var(--red) 46%, var(--red) 54%, transparent 54%),
+      linear-gradient(45deg, transparent 46%, var(--slate-deep) 46%, var(--slate-deep) 54%, transparent 54%);
+    background-size: 28px 28px, 28px 28px;
+    background-position: 0 0, 14px 0;
+  }
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #e2e8ec;
+  }
+  .nav-wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1.15rem;
+    letter-spacing:0.03em;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .logo span{
+    font-family:var(--font-body);
+    font-weight:400;
+    font-size:0.72rem;
+    color:var(--slate);
+    letter-spacing:0.08em;
+  }
+  nav ul{list-style:none;display:flex;gap:34px;}
+  nav a{
+    font-family:var(--font-display);
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    color:var(--slate-deep);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .25s ease;
+  }
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:0;
+    height:2px;
+    background:var(--red);
+    transition:width .25s ease;
+  }
+  nav a:hover{color:var(--red-deep);}
+  nav a:hover::after{width:100%;}
+  nav a.current{color:var(--red);}
+  nav a.current::after{width:100%;}
+
+  /* ---------- page hero ---------- */
+  .page-hero{
+    background:var(--ice);
+    padding:70px 32px 56px;
+  }
+  .page-hero-inner{
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .page-hero .section-tag{
+    font-family:var(--font-display);
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    color:var(--red);
+    margin-bottom:14px;
+  }
+  .page-hero h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(1.9rem, 4vw, 2.6rem);
+    color:var(--charcoal);
+  }
+  .page-hero p{
+    margin-top:16px;
+    color:var(--slate-deep);
+    max-width:56ch;
+    font-size:0.96rem;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    padding:70px 32px 100px;
+  }
+  .gallery-inner{
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+
+  .tile{
+    border:1px solid #e2e8ec;
+    background:var(--white);
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .tile:hover{
+    transform:translateY(-4px);
+    border-color:var(--red);
+    box-shadow:0 12px 24px rgba(35,45,52,0.08);
+  }
+
+  .tile-art{
+    background:var(--ice);
+    aspect-ratio:1 / 1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+    border-bottom:1px solid #e2e8ec;
+  }
+  .tile-art svg{width:100%;height:100%;}
+
+  .tile-art.dark{background:var(--charcoal);}
+  .tile-art.slate{background:var(--slate);}
+
+  .tile-body{
+    padding:22px 22px 26px;
+  }
+  .tile-num{
+    font-family:var(--font-display);
+    font-size:0.66rem;
+    letter-spacing:0.16em;
+    color:var(--red);
+    margin-bottom:8px;
+  }
+  .tile-body h3{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:0.98rem;
+    color:var(--charcoal);
+    margin-bottom:8px;
+  }
+  .tile-body p{
+    font-size:0.86rem;
+    color:var(--slate-deep);
+    line-height:1.8;
+  }
+
+  .gallery-note{
+    margin-top:56px;
+    padding-top:26px;
+    border-top:1px dashed #cdd7dc;
+    font-size:0.84rem;
+    color:var(--slate);
+    max-width:70ch;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:52px 32px 40px;
+    background:var(--white);
+    border-top:1px solid #e2e8ec;
+  }
+  .footer-inner{
+    max-width:1180px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .footer-inner .fmark{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:1rem;
+  }
+  .footer-links{display:flex;gap:26px;flex-wrap:wrap;}
+  .footer-links a{
+    font-family:var(--font-display);
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    color:var(--slate-deep);
+  }
+  .footer-links a:hover{color:var(--red);}
+  .footer-note{
+    max-width:1180px;
+    margin:34px auto 0;
+    font-size:0.74rem;
+    color:var(--slate);
+    line-height:1.9;
+    border-top:1px solid #eef2f4;
+    padding-top:22px;
+  }
+
+  @media (max-width:900px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:600px){
+    .nav-wrap{padding:16px 20px;flex-direction:column;gap:12px;}
+    nav ul{gap:18px;}
+    .page-hero{padding:50px 20px 42px;}
+    .gallery{padding:50px 20px 70px;}
+    .gallery-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="trim-band" aria-hidden="true"></div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo">SILA <span>イヌイット文化研究ノート</span></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="gallery.html" class="current">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="section-tag">GALLERY</p>
+    <h1>模様とモチーフのスケッチ帖</h1>
+    <p>イヌイットの造形や自然観に着想を得て、学習のなかで描いてみた模様やモチーフを並べています。実際の作品の複製ではなく、あくまで個人的な習作です。</p>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-grid">
+
+      <!-- 01 inukshuk -->
+      <article class="tile">
+        <div class="tile-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="イヌクシュクのスケッチ">
+            <g fill="#ffffff" stroke="#4c5c6b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="62" y="140" width="76" height="34" rx="4"/>
+              <rect x="74" y="98" width="52" height="44" rx="4"/>
+              <path d="M30 100 L70 112 L84 128"/>
+              <path d="M170 100 L130 112 L116 128"/>
+              <circle cx="100" cy="68" r="24"/>
+            </g>
+            <circle cx="100" cy="68" r="5" fill="#a13a34"/>
+            <path d="M24 182 H176" stroke="#778899" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="tile-body">
+          <p class="tile-num">01 / INUKSHUK</p>
+          <h3>石積みの道しるべ</h3>
+          <p>石を積んで作る標識。形や役割はひとつではないと知り、描く際も単純化しすぎないよう意識しました。</p>
+        </div>
+      </article>
+
+      <!-- 02 chevron trim -->
+      <article class="tile">
+        <div class="tile-art slate">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="シェブロン模様の習作">
+            <defs>
+              <pattern id="chev" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M0 10 L20 30 L40 10" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M0 30 L20 50 L40 30" fill="none" stroke="#a13a34" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </pattern>
+            </defs>
+            <rect x="10" y="10" width="180" height="180" fill="url(#chev)"/>
+            <rect x="10" y="10" width="180" height="180" fill="none" stroke="#ffffff" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="tile-body">
+          <p class="tile-num">02 / TRIM PATTERN</p>
+          <h3>縁飾りのジグザグ</h3>
+          <p>毛皮や革の衣服の縁を飾る幾何学的な帯模様に着想を得た習作。サイトの帯のデザインの元にもなっています。</p>
+        </div>
+      </article>
+
+      <!-- 03 ulu -->
+      <article class="tile">
+        <div class="tile-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ウルーのスケッチ">
+            <path d="M30 120 Q100 40 170 120 Q100 140 30 120 Z" fill="#dfe6ea" stroke="#4c5c6b" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="82" y="124" width="36" height="42" rx="6" fill="#ffffff" stroke="#4c5c6b" stroke-width="5"/>
+            <circle cx="100" cy="145" r="4" fill="#a13a34"/>
+            <path d="M52 112 Q100 76 148 112" fill="none" stroke="#778899" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+          </svg>
+        </div>
+        <div class="tile-body">
+          <p class="tile-num">03 / ULU</p>
+          <h3>扇形のナイフ</h3>
+          <p>弧を描く刃と中央の持ち手が特徴的な道具。実用の形がそのまま美しい造形になっていると感じます。</p>
+        </div>
+      </article>
+
+      <!-- 04 aurora -->
+      <article class="tile">
+        <div class="tile-art dark">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="オーロラのスケッチ">
+            <g fill="none" stroke-linecap="round" stroke-width="7">
+              <path d="M10 70 Q50 30 100 70 T190 60" stroke="#778899" opacity="0.9"/>
+              <path d="M10 95 Q50 55 100 95 T190 85" stroke="#e9eef1" opacity="0.8"/>
+              <path d="M10 120 Q50 80 100 120 T190 110" stroke="#a13a34" opacity="0.85"/>
+            </g>
+            <path d="M0 175 L45 150 L80 170 L120 145 L160 168 L200 150 V200 H0 Z" fill="#3a444c"/>
+            <circle cx="150" cy="30" r="3" fill="#ffffff"/>
+            <circle cx="40" cy="25" r="2" fill="#ffffff"/>
+            <circle cx="95" cy="18" r="2" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="tile-body">
+          <p class="tile-num">04 / AURORA</p>
+          <h3>空をゆく光の帯</h3>
+          <p>極夜の空に揺れる光。文化によって語られ方もさまざまだと知り、もっと調べたいテーマのひとつです。</p>
+        </div>
+      </article>
+
+      <!-- 05 snow crystal -->
+      <article class="tile">
+        <div class="tile-art">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雪の結晶のスケッチ">
+            <g stroke="#4c5c6b" stroke-width="5" stroke-linecap="round" fill="none" transform="translate(100 100)">
+              <g id="arm">
+                <path d="M0 0 L0 -70"/>
+                <path d="M0 -30 L-16 -46"/>
+                <path d="M0 -30 L16 -46"/>
+                <path d="M0 -50 L-12 -62"/>
+                <path d="M0 -50 L12 -62"/>
+              </g>
+              <use href="#arm" transform="rotate(60)"/>
+              <use href="#arm" transform="rotate(120)"/>
+              <use href="#arm" transform="rotate(180)"/>
+              <use href="#arm" transform="rotate(240)"/>
+              <use href="#arm" transform="rotate(300)"/>
+            </g>
+            <circle cx="100" cy="100" r="6" fill="#a13a34"/>
+          </svg>
+        </div>
+        <div class="tile-body">
+          <p class="tile-num">05 / SNOW</p>
+          <h3>雪の結晶</h3>
+          <p>雪に関する語彙が豊富だという話は有名ですが、その背景にある暮らしの観察眼こそ学びたい部分です。</p>
+        </div>
+      </article>
+
+      <!-- 06 sun / circle -->
+      <article class="tile">
+        <div class="tile-art slate">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="太陽の円環モチーフ">
+            <g stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none">
+              <circle cx="100" cy="100" r="34"/>
+              <circle cx="100" cy="100" r="54" stroke-dasharray="2 12"/>
+              <g>
+                <path d="M100 30 L100 44"/><path d="M100 156 L100 170"/>
+                <path d="M30 100 L44 100"/><path d="M156 100 L170 100"/>
+                <path d="M51 51 L61 61"/><path d="M139 139 L149 149"/>
+                <path d="M149 51 L139 61"/><path d="M61 139 L51 149"/>
+              </g>
+            </g>
+            <circle cx="100" cy="100" r="10" fill="#a13a34"/>
+          </svg>
+        </div>
+        <div class="tile-body">
+          <p class="tile-num">06 / SUN</p>
+          <h3>円と光のモチーフ</h3>
+          <p>長い夜のあとに戻ってくる太陽。円と放射線という最小限の要素で、季節の巡りを描いてみました。</p>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="gallery-note">※掲載しているのはすべて、イヌイット文化に着想を得た個人的な習作です。実際の作品や意匠の意味・用途については、当事者コミュニティや博物館などの一次資料をご確認ください。</p>
+  </div>
+</section>
+
+<div class="trim-band" aria-hidden="true"></div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="fmark">SILA</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="https://azaleacreativeroom888.github.io/" target="_blank" rel="noopener">Azalea Creative Room</a>
+    </div>
+  </div>
+  <p class="footer-note">
+    当サイトはイヌイット文化への個人的な関心にもとづく学習・鑑賞目的のファンサイトであり、公式の学術情報や当事者コミュニティによる発信を代替するものではありません。掲載内容は随時見直しを行っています。<br>
+    本サイトのテキスト・画像等のコンテンツは、生成AIの学習データとしての使用を許可していません。(No AI training)
+  </p>
+</footer>
+
+</body>
+</html>
